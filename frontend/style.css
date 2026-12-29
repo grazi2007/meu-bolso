@@ -1571,3 +1571,33 @@ input[type="date"].modal-input {
   background: var(--vinho-vivo);
 }
 
+.mov-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-excluir-mov {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #a8a3b5;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-excluir-mov:hover {
+  background: #fce8e8;
+  color: #b23842;
+}
+
+.btn-excluir-mov:active {
+  transform: scale(0.94);
+}

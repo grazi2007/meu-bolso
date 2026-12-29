@@ -215,9 +215,22 @@ const renderItem = (m) => {
           <small>${dataFormatada}</small>
         </div>
       </div>
-      <span class="mov-valor ${m.tipo}">
-        ${sinal} ${fmtBRL(m.valor)}
-      </span>
+            <div class="mov-acoes">
+        <span class="mov-valor ${m.tipo}">
+          ${sinal} ${fmtBRL(m.valor)}
+        </span>
+        <button
+          type="button"
+          class="btn-excluir-mov"
+          data-excluir-movimentacao="${m.id}"
+          aria-label="Excluir ${escapeHTML(m.categoria)}"
+          title="Excluir movimentação"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/>
+          </svg>
+        </button>
+      </div>
     </li>
   `;
 };
@@ -283,6 +296,41 @@ if (form) {
     });
 
     salvarERender();
+
+    document.addEventListener("click", (e) => {
+  const botao = e.target.closest("[data-excluir-movimentacao]");
+
+  if (!botao) return;
+
+  const id = botao.dataset.excluirMovimentacao;
+
+  const movimentacao = estado.movimentacoes.find(
+    m => String(m.id) === String(id)
+  );
+
+  if (!movimentacao) return;
+
+  const confirmar = confirm(
+    `Deseja realmente excluir esta ${movimentacao.tipo === "receita" ? "receita" : "despesa"} de ${fmtBRL(movimentacao.valor)}?`
+  );
+
+  if (!confirmar) return;
+
+  if (movimentacao.tipo === "receita") {
+    estado.receitas -= Number(movimentacao.valor);
+    estado.saldo -= Number(movimentacao.valor);
+  } else {
+    estado.despesas -= Number(movimentacao.valor);
+    estado.saldo += Number(movimentacao.valor);
+  }
+
+  estado.movimentacoes = estado.movimentacoes.filter(
+    m => String(m.id) !== String(id)
+  );
+
+  salvarERender();
+});
+
     fecharModal();
   });
 }
