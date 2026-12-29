@@ -266,6 +266,7 @@ body {
 .orcamento-label {
   display: block;
   font-size: 14px;
+  font-weight: 700;
   color: var(--texto);
 }
 
@@ -279,7 +280,7 @@ body {
 .orcamento-valor {
   font-size: 21px;
   font-weight: 700;
-  color: var(--vinho);
+  color: var(--verde);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
