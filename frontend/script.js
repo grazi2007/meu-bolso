@@ -23,15 +23,12 @@ const categorias = {
 };
 
 const estadoPadrao = {
-  saldo: 1650,
-  receitas: 2500,
-  despesas: 810,
+  saldo: 0,
+  receitas: 0,
+  despesas: 0,
   orcamento: 1000,
-  gastoOrcamento: 420,
-  movimentacoes: [
-    { id: 1, tipo: "despesa", categoria: "Alimentação", data: "2026-12-04", valor: 45 },
-    { id: 2, tipo: "despesa", categoria: "Compras", data: "2026-12-03", valor: 120 }
-  ]
+  gastoOrcamento: 0,
+  movimentacoes: []
 };
 
 function clonarEstadoPadrao() {
