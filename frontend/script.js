@@ -142,11 +142,11 @@ function salvarERender() {
 
   const hoje = new Date();
 
-const mesAtual = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;
+  const mesAtual = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;
 
-const gastoMes = estado.movimentacoes
-  .filter(m => m.tipo === "despesa" && m.data.startsWith(mesAtual))
-  .reduce((total, m) => total + Number(m.valor), 0);
+  const gastoMes = estado.movimentacoes
+    .filter(m => m.tipo === "despesa" && m.data.startsWith(mesAtual))
+    .reduce((total, m) => total + Number(m.valor), 0);
 
   if (saldoEl) saldoEl.textContent = fmtBRL(estado.saldo);
   if (receitasEl) receitasEl.textContent = fmtBRL(estado.receitas);
@@ -154,84 +154,83 @@ const gastoMes = estado.movimentacoes
   if (orcamentoEl) orcamentoEl.textContent = fmtBRL(estado.orcamento);
 
   const pct = estado.orcamento > 0
-  ? Math.min(100, Math.round((gastoMes / estado.orcamento) * 100))
-  : 0;
+    ? Math.min(100, Math.round((gastoMes / estado.orcamento) * 100))
+    : 0;
 
-const restante = Math.max(0, estado.orcamento - gastoMes);
+  const restante = Math.max(0, estado.orcamento - gastoMes);
 
   if (pctEl) pctEl.textContent = `${pct}%`;
   if (barraEl) barraEl.style.width = `${pct}%`;
   if (barraAriaEl) barraAriaEl.setAttribute("aria-valuenow", String(pct));
+
   if (restanteEl) {
     restanteEl.textContent = `Ainda restam ${fmtBRL(restante)} para o mês!`;
   }
 
-  
-const renderItem = (m) => {
-  const ehReceita = m.tipo === "receita";
+  const renderItem = (m) => {
+    const ehReceita = m.tipo === "receita";
 
-  const icones = {
-    "Alimentação": `
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M7 2v8a2 2 0 0 0 2 2v10h2V12a2 2 0 0 0 2-2V2M9 2v6M11 2v6M16 2v20h2V2a2 2 0 0 0-2 0z"/>
+    const icones = {
+      "Alimentação": `
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 2v8a2 2 0 0 0 2 2v10h2V12a2 2 0 0 0 2-2V2M9 2v6M11 2v6M16 2v20h2V2a2 2 0 0 0-2 0z"/>
+        </svg>
+      `,
+      "Compras": `
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="20" r="1"/>
+          <circle cx="18" cy="20" r="1"/>
+          <path d="M2 3h2l2.5 12.5a2 2 0 0 0 2 1.5h9.8a2 2 0 0 0 1.9-1.4L22 8H5"/>
+        </svg>
+      `
+    };
+
+    const iconeClass = ehReceita
+      ? "receita"
+      : m.categoria === "Alimentação"
+        ? "despesa-rest"
+        : "despesa-merc";
+
+    const icone = icones[m.categoria] || `
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v8M8 12h8"/>
       </svg>
-    `,
-    "Compras": `
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9" cy="20" r="1"/>
-        <circle cx="18" cy="20" r="1"/>
-        <path d="M2 3h2l2.5 12.5a2 2 0 0 0 2 1.5h9.8a2 2 0 0 0 1.9-1.4L22 8H5"/>
-      </svg>
-    `
-  };
+    `;
 
-  const iconeClass = ehReceita
-    ? "receita"
-    : m.categoria === "Alimentação"
-      ? "despesa-rest"
-      : "despesa-merc";
+    const sinal = ehReceita ? "+" : "-";
+    const dataFormatada = new Date(`${m.data}T00:00:00`).toLocaleDateString("pt-BR");
 
-  const icone = icones[m.categoria] || `
-    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M12 8v8M8 12h8"/>
-    </svg>
-  `;
-
-  const sinal = ehReceita ? "+" : "-";
-  const dataFormatada = new Date(`${m.data}T00:00:00`).toLocaleDateString("pt-BR");
-
-  return `
-    <li class="mov-item">
-      <div class="mov-esq">
-        <span class="mov-ico ${iconeClass}">
-          ${ehReceita ? "+" : icone}
-        </span>
-        <div>
-          <strong>${escapeHTML(m.categoria)}</strong>
-          <small>${dataFormatada}</small>
+    return `
+      <li class="mov-item">
+        <div class="mov-esq">
+          <span class="mov-ico ${iconeClass}">
+            ${ehReceita ? "+" : icone}
+          </span>
+          <div>
+            <strong>${escapeHTML(m.categoria)}</strong>
+            <small>${dataFormatada}</small>
+          </div>
         </div>
-      </div>
-            <div class="mov-acoes">
-        <span class="mov-valor ${m.tipo}">
-          ${sinal} ${fmtBRL(m.valor)}
-        </span>
-        <button
-          type="button"
-          class="btn-excluir-mov"
-          data-excluir-movimentacao="${m.id}"
-          aria-label="Excluir ${escapeHTML(m.categoria)}"
-          title="Excluir movimentação"
-        >
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/>
-          </svg>
-        </button>
-      </div>
-    </li>
-  `;
-};
-
+        <div class="mov-acoes">
+          <span class="mov-valor ${m.tipo}">
+            ${sinal} ${fmtBRL(m.valor)}
+          </span>
+          <button
+            type="button"
+            class="btn-excluir-mov"
+            data-excluir-movimentacao="${m.id}"
+            aria-label="Excluir ${escapeHTML(m.categoria)}"
+            title="Excluir movimentação"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/>
+            </svg>
+          </button>
+        </div>
+      </li>
+    `;
+  };
 
   const listaUltimas = document.getElementById("lista-movimentacoes");
   const listaTodas = document.getElementById("lista-movimentacoes-todas");
@@ -293,8 +292,11 @@ if (form) {
     });
 
     salvarERender();
+    fecharModal();
+  });
+}
 
-    document.addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {
   const botao = e.target.closest("[data-excluir-movimentacao]");
 
   if (!botao) return;
@@ -327,10 +329,6 @@ if (form) {
 
   salvarERender();
 });
-
-    fecharModal();
-  });
-}
 
 const btnSalvarMeta = document.getElementById("btn-salvar-meta");
 
