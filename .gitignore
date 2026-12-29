@@ -1,0 +1,29 @@
+
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+
+### Sistema operacional
+.DS_Store
+Thumbs.db
+
+### Configurações locais e credenciais
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+
+### Logs
+*.log
+
+### Arquivos temporários
+*.tmp
+*.bak

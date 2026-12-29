@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#84242f" />
+  <title>Meu Bolso | Categorias</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="categorias.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div class="logo">
+        <img src="image/logo.png" alt="Logo do Meu Bolso" />
+      </div>
+    </header>
+
+    <main class="content">
+
+      <a href="configuracoes.html" class="voltar-inicio">
+        <span>‹</span>
+        Voltar para configurações
+      </a>
+
+      <section class="categorias-cabecalho">
+        <p class="categorias-subtitulo">Organize suas movimentações</p>
+        <h1 class="categorias-titulo">Minhas categorias</h1>
+        <p class="categorias-descricao">
+          Confira as categorias disponíveis para organizar suas receitas e despesas.
+        </p>
+      </section>
+
+      <section class="categorias-secao">
+        <div class="categorias-secao-cabecalho">
+          <div>
+            <h2>Receitas</h2>
+            <p>Entradas de dinheiro</p>
+          </div>
+
+          <span class="categoria-tipo-icone receita">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5M6 11l6-6 6 6"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="categorias-lista" id="lista-categorias-receitas"></div>
+      </section>
+
+      <section class="categorias-secao">
+        <div class="categorias-secao-cabecalho">
+          <div>
+            <h2>Despesas</h2>
+            <p>Saídas de dinheiro</p>
+          </div>
+
+          <span class="categoria-tipo-icone despesa">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M6 13l6 6 6-6"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="categorias-lista" id="lista-categorias-despesas"></div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <a href="index.html" class="nav-btn">
+        <span>⌂</span>
+        <span>Início</span>
+      </a>
+
+      <a href="relatorios.html" class="nav-btn">
+        <span>▥</span>
+        <span>Relatórios</span>
+      </a>
+
+      <a href="configuracoes.html" class="nav-btn">
+        <span>⚙</span>
+        <span>Configurações</span>
+      </a>
+    </nav>
+
+  </div>
+</body>
+</html>

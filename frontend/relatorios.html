@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#84242f" />
+  <title>Meu Bolso | Resumo do mês</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="relatorios.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div class="logo">
+        <img src="image/logo.png" alt="Logo do Meu Bolso" />
+      </div>
+    </header>
+
+    <main class="content" id="view-relatorios">
+
+      <section class="relatorio-cabecalho">
+        <div>
+          <span class="relatorio-subtitulo">Acompanhe suas finanças</span>
+          <h1 class="relatorio-titulo">Resumo do mês</h1>
+        </div>
+
+        <div class="seletor-mes">
+          <button type="button" class="mes-btn" id="mes-anterior" aria-label="Mês anterior">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+
+          <span id="mes-atual">Dezembro 2026</span>
+
+          <button type="button" class="mes-btn" id="proximo-mes" aria-label="Próximo mês">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel relatorio-grafico-panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Utilização das categorias</h2>
+        </div>
+
+        <div class="grafico-categorias">
+          <div class="grafico-rosca" id="grafico-rosca">
+            <div class="grafico-centro">
+              <small>Total gasto</small>
+              <strong id="grafico-total">R$ 950,00</strong>
+            </div>
+          </div>
+
+          <div class="legenda-categorias" id="legenda-categorias">
+            <div class="legenda-item">
+              <span class="legenda-cor cor-1"></span>
+              <div>
+                <strong>Alimentação</strong>
+                <small>40% das movimentações</small>
+              </div>
+            </div>
+
+            <div class="legenda-item">
+              <span class="legenda-cor cor-2"></span>
+              <div>
+                <strong>Compras</strong>
+                <small>30% das movimentações</small>
+              </div>
+            </div>
+
+            <div class="legenda-item">
+              <span class="legenda-cor cor-3"></span>
+              <div>
+                <strong>Transporte</strong>
+                <small>20% das movimentações</small>
+              </div>
+            </div>
+
+            <div class="legenda-item">
+              <span class="legenda-cor cor-4"></span>
+              <div>
+                <strong>Lazer</strong>
+                <small>10% das movimentações</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="grafico-descricao">
+          Porcentagem baseada na quantidade de movimentações por categoria.
+        </p>
+      </section>
+
+      <section class="relatorio-financeiro">
+        <div class="relatorio-card">
+          <span class="relatorio-card-icone despesa-icone">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
+          <small>Total de gastos</small>
+          <strong class="valor-despesa" id="relatorio-despesas">R$ 810,00</strong>
+        </div>
+
+        <div class="relatorio-card">
+          <span class="relatorio-card-icone receita-icone">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5M6 11l6-6 6 6"/>
+            </svg>
+          </span>
+          <small>Total de receitas</small>
+          <strong class="valor-receita" id="relatorio-receitas">R$ 2.500,00</strong>
+        </div>
+
+        <div class="relatorio-card saldo-mes-card">
+          <span class="relatorio-card-icone saldo-icone">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 10h18M7 15h3"/>
+            </svg>
+          </span>
+          <small>Saldo do mês</small>
+          <strong id="relatorio-saldo">R$ 1.690,00</strong>
+        </div>
+      </section>
+
+      <section class="relatorio-exportacao">
+  <div class="relatorio-exportacao-icone">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/>
+      <path d="m7 10 5 5 5-5"/>
+      <path d="M5 17v4h14v-4"/>
+    </svg>
+  </div>
+
+  <div class="relatorio-exportacao-conteudo">
+    <strong>Exportar relatório</strong>
+    <small>Baixe suas movimentações e seu resumo financeiro em Excel.</small>
+  </div>
+
+  <button type="button" id="btn-exportar-excel" aria-label="Exportar relatório para Excel">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/>
+      <path d="m7 10 5 5 5-5"/>
+      <path d="M5 17v4h14v-4"/>
+    </svg>
+  </button>
+  </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+
+      <a href="index.html" class="nav-btn">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3.2 3.5 10v10.2c0 .7.6 1.3 1.3 1.3h4.7v-6.2h5v6.2h4.7c.7 0 1.3-.6 1.3-1.3V10L12 3.2z"/>
+        </svg>
+        <span>Início</span>
+      </a>
+
+      <a href="relatorios.html" class="nav-btn is-active" aria-current="page">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <rect x="4" y="11" width="2.8" height="9" rx="1.2"/>
+          <rect x="9.2" y="5" width="2.8" height="15" rx="1.2"/>
+          <rect x="14.4" y="8" width="2.8" height="12" rx="1.2"/>
+          <rect x="19.2" y="13" width="2.8" height="7" rx="1.2"/>
+        </svg>
+        <span>Relatórios</span>
+      </a>
+
+      <a href="configuracoes.html" class="nav-btn">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Configurações</span>
+      </a>
+
+    </nav>
+  </div>
+</body>
+</html>

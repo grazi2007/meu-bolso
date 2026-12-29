@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#84242f" />
+  <title>Meu Bolso | Movimentações</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="movimentacoes.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div class="logo">
+        <img src="image/logo.png" alt="Logo do Meu Bolso" />
+      </div>
+    </header>
+
+    <main class="content">
+
+        <a href="index.html" class="voltar-inicio">
+        <span>←</span>Voltar ao início
+        </a>
+
+      <section class="historico-cabecalho">
+        <p class="historico-subtitulo">Acompanhe suas finanças</p>
+        <h1 class="historico-titulo">Todas as movimentações</h1>
+        <p class="historico-descricao">
+          Consulte seu histórico completo de receitas e despesas.
+        </p>
+      </section>
+
+      <section class="historico-resumo">
+        <div>
+          <small>Total de movimentações</small>
+          <strong id="total-movimentacoes">0</strong>
+        </div>
+        <div>
+          <small>Receitas</small>
+          <strong class="valor-receita" id="historico-receitas">R$ 0,00</strong>
+        </div>
+        <div>
+          <small>Despesas</small>
+          <strong class="valor-despesa" id="historico-despesas">R$ 0,00</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Histórico</h2>
+        </div>
+
+        <ul class="mov-lista" id="lista-movimentacoes-todas"></ul>
+
+        <p class="historico-vazio" id="historico-vazio" hidden>
+          Nenhuma movimentação cadastrada ainda.
+        </p>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <a href="index.html" class="nav-btn">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3.2 3.5 10v10.2c0 .7.6 1.3 1.3 1.3h4.7v-6.2h5v6.2h4.7c.7 0 1.3-.6 1.3-1.3V10L12 3.2z"/>
+        </svg>
+        <span>Início</span>
+      </a>
+
+      <a href="relatorios.html" class="nav-btn">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <rect x="4" y="11" width="2.8" height="9" rx="1.2"/>
+          <rect x="9.2" y="5" width="2.8" height="15" rx="1.2"/>
+          <rect x="14.4" y="8" width="2.8" height="12" rx="1.2"/>
+          <rect x="19.2" y="13" width="2.8" height="7" rx="1.2"/>
+        </svg>
+        <span>Relatórios</span>
+      </a>
+
+      <a href="configuracoes.html" class="nav-btn">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Configurações</span>
+      </a>
+    </nav>
+
+  </div>
+</body>
+</html>

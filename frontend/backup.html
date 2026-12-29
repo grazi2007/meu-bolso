@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#84242f" />
+  <title>Meu Bolso | Backup e restauração</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <a href="index.html" class="logo">
+        <img src="image/logo.png" alt="Meu Bolso" />
+      </a>
+    </header>
+
+    <main class="content">
+
+      <a href="configuracoes.html" class="voltar-inicio">
+        <span>‹</span>
+        Voltar para configurações
+      </a>
+
+      <section class="backup-cabecalho">
+        <p class="backup-subtitulo">Segurança e proteção dos seus dados</p>
+        <h1 class="backup-titulo">Backup e restauração</h1>
+        <p class="backup-descricao">
+          Mantenha suas informações financeiras protegidas.
+        </p>
+      </section>
+
+      <section class="backup-card">
+
+        <div class="backup-card-icone">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path d="M7 10l5 5 5-5"/>
+            <path d="M12 15V3"/>
+          </svg>
+        </div>
+
+        <div class="backup-card-conteudo">
+          <h2>Criar backup</h2>
+          <p>
+            Baixe uma cópia das suas movimentações, categorias e configurações em um arquivo JSON.
+          </p>
+        </div>
+
+        <button type="button" class="backup-botao" id="btn-gerar-backup">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path d="M7 10l5 5 5-5"/>
+            <path d="M12 15V3"/>
+          </svg>
+          Gerar backup
+        </button>
+
+      </section>
+
+      <section class="backup-card">
+
+        <div class="backup-card-icone restaurar">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 2.64-6.36"/>
+            <path d="M3 4v5h5"/>
+            <path d="M12 8v8"/>
+            <path d="M9 13l3 3 3-3"/>
+          </svg>
+        </div>
+
+        <div class="backup-card-conteudo">
+          <h2>Restaurar backup</h2>
+          <p>
+            Selecione um arquivo JSON exportado anteriormente para recuperar suas informações.
+          </p>
+        </div>
+
+        <input
+          type="file"
+          id="arquivo-backup"
+          accept=".json,application/json"
+          hidden
+        />
+
+        <button type="button" class="backup-botao secundario" id="btn-selecionar-backup">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path d="M17 8l-5-5-5 5"/>
+            <path d="M12 3v12"/>
+          </svg>
+          Selecionar arquivo
+        </button>
+
+        <p class="backup-arquivo" id="nome-arquivo-backup">
+          Nenhum arquivo selecionado.
+        </p>
+
+      </section>
+
+      <section class="backup-aviso">
+        <div class="backup-aviso-icone">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+          </svg>
+        </div>
+
+        <div class="backup-aviso-conteudo">
+          <strong>Atenção antes de restaurar</strong>
+          <p>
+            A restauração poderá substituir os dados atuais. Sempre confirme antes de continuar.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+  <a href="index.html" class="nav-btn">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M12 3.2 3.5 10v10.2c0 .7.6 1.3 1.3 1.3h4.7v-6.2h5v6.2h4.7c.7 0 1.3-.6 1.3-1.3V10L12 3.2z"/>
+    </svg>
+    <span>Início</span>
+  </a>
+
+  <a href="relatorios.html" class="nav-btn">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <rect x="4" y="11" width="2.8" height="9" rx="1.2"/>
+      <rect x="9.2" y="5" width="2.8" height="15" rx="1.2"/>
+      <rect x="14.4" y="8" width="2.8" height="12" rx="1.2"/>
+      <rect x="19.2" y="13" width="2.8" height="7" rx="1.2"/>
+    </svg>
+    <span>Relatórios</span>
+  </a>
+
+  <a href="configuracoes.html" class="nav-btn is-active">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3.2"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+    <span>Configurações</span>
+  </a>
+    </nav>
+
+  </div>
+
+  <script src="backup.js" defer></script>
+</body>
+</html>
