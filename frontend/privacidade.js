@@ -23,7 +23,7 @@ function zerarDados() {
     saldo: 0,
     receitas: 0,
     despesas: 0,
-    orcamento: 1000,
+    orcamento: 0,
     gastoOrcamento: 0,
     movimentacoes: []
   };

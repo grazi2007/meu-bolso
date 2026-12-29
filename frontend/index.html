@@ -107,9 +107,17 @@
               </svg>
             </span>
             <div>
-              <span class="orcamento-label">Seu orçamento mensal</span>
+              <span class="orcamento-label">Sua meta mensal</span>
               <div class="orcamento-linha-valor">
-                <strong class="orcamento-valor" id="orcamento-valor">R$ 1.000,00</strong>
+                <div class="orcamento-valor-linha">
+  <strong class="orcamento-valor" id="orcamento-valor">R$ 1.000,00</strong>
+  <button type="button" class="btn-editar-orcamento" id="btn-editar-orcamento" aria-label="Editar orçamento mensal" title="Editar orçamento">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+    </svg>
+  </button>
+</div>
                 <div class="barra-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" id="barra-orcamento-aria">
                   <div class="barra-fill" id="barra-orcamento" style="width: 42%;"></div>
                 </div>

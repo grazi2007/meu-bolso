@@ -330,6 +330,29 @@ document.addEventListener("click", (e) => {
   salvarERender();
 });
 
+  const btnEditarOrcamento = document.getElementById("btn-editar-orcamento");
+
+if (btnEditarOrcamento) {
+  btnEditarOrcamento.addEventListener("click", () => {
+    const novoValor = prompt(
+      "Informe seu novo orçamento mensal:",
+      estado.orcamento.toFixed(2).replace(".", ",")
+    );
+
+    if (novoValor === null) return;
+
+    const valor = parseMoedaBR(novoValor);
+
+    if (!Number.isFinite(valor) || valor <= 0) {
+      alert("Informe um valor válido para o orçamento.");
+      return;
+    }
+
+    estado.orcamento = valor;
+    salvarERender();
+  });
+}
+
 const btnSalvarMeta = document.getElementById("btn-salvar-meta");
 
 if (btnSalvarMeta) {

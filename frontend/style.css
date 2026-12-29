@@ -1601,3 +1601,33 @@ input[type="date"].modal-input {
 .btn-excluir-mov:active {
   transform: scale(0.94);
 }
+
+.orcamento-valor-linha {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.btn-editar-orcamento {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #a8a3b5;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-editar-orcamento:hover {
+  background: #fce8e8;
+  color: #b23842;
+}
+
+.btn-editar-orcamento:active {
+  transform: scale(0.94);
+}
