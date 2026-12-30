@@ -153,19 +153,35 @@ function salvarERender() {
   if (despesasEl) despesasEl.textContent = fmtBRL(estado.despesas);
   if (orcamentoEl) orcamentoEl.textContent = fmtBRL(estado.orcamento);
 
-  const pct = estado.orcamento > 0
-    ? Math.min(100, Math.round((gastoMes / estado.orcamento) * 100))
-    : 0;
+  const progressoMeta = estado.orcamento > 0
+  ? (estado.saldo / estado.orcamento) * 100
+  : 0;
 
-  const restante = Math.max(0, estado.orcamento - gastoMes);
+const pct = Math.max(0, Math.min(100, progressoMeta));
 
-  if (pctEl) pctEl.textContent = `${pct}%`;
-  if (barraEl) barraEl.style.width = `${pct}%`;
-  if (barraAriaEl) barraAriaEl.setAttribute("aria-valuenow", String(pct));
+const restante = Math.max(0, estado.orcamento - estado.saldo);
 
-  if (restanteEl) {
-    restanteEl.textContent = `Ainda restam ${fmtBRL(restante)} para o mês!`;
-  }
+if (pctEl) {
+  pctEl.textContent = `${pct.toLocaleString("pt-BR", {
+    maximumFractionDigits: 1
+  })}%`;
+}
+
+if (barraEl) {
+  barraEl.style.width = `${pct}%`;
+}
+
+if (barraAriaEl) {
+  barraAriaEl.setAttribute("aria-valuenow", String(pct));
+}
+
+if (restanteEl) {
+  restanteEl.textContent = restante > 0
+    ? `Faltam ${fmtBRL(restante)} para alcançar sua meta!`
+    : estado.orcamento > 0
+      ? "Parabéns! Você alcançou sua meta!"
+      : "Defina uma meta para começar!";
+}
 
   const renderItem = (m) => {
     const ehReceita = m.tipo === "receita";
@@ -335,7 +351,7 @@ document.addEventListener("click", (e) => {
 if (btnEditarOrcamento) {
   btnEditarOrcamento.addEventListener("click", () => {
     const novoValor = prompt(
-      "Informe seu novo orçamento mensal:",
+      "Informe o valor da sua meta mensal:",
       estado.orcamento.toFixed(2).replace(".", ",")
     );
 
